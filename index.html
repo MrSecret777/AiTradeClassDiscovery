@@ -3,21 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#284ab6">
-  <meta name="description" content="Kelas AI Discovery untuk trader saham semua peringkat. Belajar TradingView dan ChatGPT secara langsung dalam talian pada Jumaat, 18 Disember 2026, sesi malam. Harga promosi RM79.">
+  <meta name="theme-color" content="#17251e">
+  <meta
+    name="description"
+    content="Kelas AI Discovery untuk trader saham semua peringkat. Belajar TradingView dan ChatGPT secara langsung dalam talian pada Jumaat, 18 Disember 2026, 9.00 malam hingga 11.00 malam waktu Malaysia. Harga promosi RM79."
+  >
   <title>Kelas AI Discovery untuk Trader Saham</title>
 
   <style>
     :root {
-      --ink: #182c62;
-      --text: #405372;
-      --blue: #284ab6;
-      --blue-hover: #19399a;
-      --line: #cad5ec;
-      --paper: #f7f9ff;
-      --hero: #f0f4ff;
-      --navy: #152b57;
-      --on-navy: #d5e2ff;
+      --ink: #17251e;
+      --body-text: #36483e;
+      --paper: #f6f6ef;
+      --silver: #e1e5e2;
+      --line: #bec8c0;
+      --dark: #14231a;
+      --screen: #0d1b13;
+      --lime: #b6f68b;
+      --lime-light: #ceffaa;
+      --receipt: #fff9e9;
+      --muted-light: #ccdbce;
+      --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
     }
 
     * { box-sizing: border-box; }
@@ -32,44 +38,58 @@
     h1, h2, h3, p, figure { margin: 0; }
 
     h1, h2, h3 {
-      line-height: 1.15;
+      line-height: 1.12;
       text-wrap: balance;
     }
 
     h1 {
-      max-width: 29ch;
-      margin-bottom: 1.75rem;
-      font-size: clamp(2rem, 4.4vw, 3.8rem);
-      letter-spacing: -.045em;
+      max-width: 27ch;
+      font-size: clamp(2.05rem, 4.45vw, 4rem);
+      letter-spacing: -.05em;
     }
 
     h2 {
-      font-size: clamp(1.8rem, 3.7vw, 3rem);
-      letter-spacing: -.035em;
+      font-size: clamp(1.8rem, 3.5vw, 2.9rem);
+      letter-spacing: -.04em;
     }
 
-    h3 { font-size: 1.25rem; }
+    h3 {
+      font-size: 1.25rem;
+      letter-spacing: -.015em;
+    }
 
-    a:focus-visible {
-      outline: 3px solid #e8a72a;
+    a:focus-visible, summary:focus-visible {
+      outline: 3px solid #d88d12;
       outline-offset: 4px;
     }
 
     .wrap {
-      width: min(70rem, calc(100% - 2.5rem));
+      width: min(72rem, calc(100% - 2.5rem));
       margin-inline: auto;
     }
 
     .hero {
-      background: var(--hero);
-      border-top: 8px solid var(--blue);
+      border-top: 6px solid var(--ink);
+      background: linear-gradient(120deg, #f0f2ee, var(--silver) 78%);
     }
 
     .masthead {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
       padding-block: 1rem;
-      border-bottom: 1px solid var(--line);
-      font-weight: 750;
-      letter-spacing: .025em;
+      border-bottom: 1px solid #aab6ad;
+      font: 750 1rem/1.5 var(--mono);
+      letter-spacing: .035em;
+    }
+
+    .masthead::before {
+      content: "";
+      width: .7rem;
+      height: .7rem;
+      background: #75a95a;
+      border: 1px solid #476d38;
+      border-radius: 50%;
     }
 
     .hero-content, .section, .registration {
@@ -78,55 +98,92 @@
 
     .hero-content {
       display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
       align-items: center;
-      gap: clamp(1.5rem, 4vw, 4rem);
+      gap: clamp(2rem, 5vw, 5rem);
     }
 
-    .hero p {
-      max-width: 68ch;
+    .hero-copy p {
+      max-width: 67ch;
       margin-top: 1rem;
-      color: var(--text);
+      color: var(--body-text);
     }
 
-    .hero .intro {
-      color: #213d88;
-      font-size: 1.2rem;
+    .hero-copy .intro {
+      margin-top: 1.4rem;
+      color: #294b32;
       font-weight: 650;
     }
 
     .button {
       display: inline-block;
-      margin-top: 1.75rem;
-      padding: .85rem 1.4rem;
-      border-radius: 99px;
-      background: var(--blue);
-      color: white;
+      margin-top: 1.5rem;
+      padding: .85rem 1.35rem;
+      border: 1px solid #73965e;
+      border-radius: .5rem;
+      background: var(--lime);
+      color: #172817;
       font-weight: 750;
       text-align: center;
       text-decoration: none;
+      box-shadow: 0 2px 0 #587249;
     }
 
-    .button:hover { background: var(--blue-hover); }
+    .button:hover { background: var(--lime-light); }
+    .button:active { transform: translateY(1px); }
 
-    .chart {
-      padding: clamp(.75rem, 2vw, 1.5rem);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      background: white;
-      box-shadow: 0 18px 55px #193a8110;
+    /* Mesin ATM dan skrin carta */
+    .machine {
+      width: min(100%, 29rem);
+      justify-self: center;
+      padding: clamp(1rem, 2.5vw, 1.8rem);
+      border: 1px solid #919c95;
+      border-radius: 1.45rem;
+      background: linear-gradient(
+        137deg, #f2f4f2 0%, #ced4d0 27%, #a1aaa4 60%, #dbe0dc 100%
+      );
+      box-shadow:
+        inset 0 2px 0 #ffffffc2,
+        inset 0 -3px 0 #7d898077,
+        0 16px 36px #1a302322;
     }
 
-    .chart svg {
+    .screen {
+      padding: .85rem;
+      overflow: hidden;
+      border: 4px solid #526056;
+      border-radius: .7rem;
+      background: var(--screen);
+      box-shadow: inset 0 0 22px #0005;
+    }
+
+    .screen svg {
       display: block;
       width: 100%;
       height: auto;
     }
 
-    .chart figcaption {
-      margin: .65rem .5rem 0;
-      color: var(--text);
-      font-size: .85rem;
+    .slot {
+      width: 84%;
+      height: .55rem;
+      margin: 1.1rem auto 0;
+      border: 2px solid #657369;
+      border-radius: 2rem;
+      background: #111b14;
+      box-shadow: 0 1px 0 #edf1ec;
+    }
+
+    /* Resit menggunakan kandungan carta yang sedia ada. */
+    .machine-receipt {
+      width: 78%;
+      margin: 0 auto;
+      padding: .8rem 1rem 1rem;
+      border-bottom: 2px dashed #a8a492;
+      background: var(--receipt);
+      color: #30382e;
+      box-shadow: 0 5px 9px #1a261b22;
+      font: 600 .83rem/1.5 var(--mono);
+      text-align: center;
     }
 
     .section + .section { border-top: 1px solid var(--line); }
@@ -139,63 +196,84 @@
     }
 
     .level {
-      padding: 1.5rem;
+      padding: 1.55rem;
       border: 1px solid var(--line);
-      border-radius: .75rem;
-      background: white;
+      border-top: 3px solid #728e71;
+      border-radius: .65rem;
+      background: #fffef8;
     }
 
     .level p, .topic p {
       margin-top: .8rem;
-      color: var(--text);
+      color: var(--body-text);
     }
 
     .topics {
       display: grid;
-      grid-template-columns: 1fr 1.5fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
       gap: clamp(2rem, 6vw, 5rem);
     }
 
     .topic + .topic {
-      margin-top: 1.4rem;
-      padding-top: 1.4rem;
-      border-top: 1px solid var(--line);
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px dashed #acb6ac;
     }
 
     .topic svg {
       display: block;
       width: 32px;
       height: 32px;
-      margin-bottom: .65rem;
+      margin-bottom: .7rem;
       fill: none;
-      stroke: var(--blue);
+      stroke: #386448;
       stroke-width: 1.6;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
 
     .registration {
-      background: var(--navy);
-      color: white;
+      background: var(--dark);
+      color: #f3f7ef;
     }
 
     .registration .wrap { max-width: 52rem; }
     .registration h2 + p { margin-top: 1.25rem; }
 
-    .class-details { margin: 2rem 0 0; }
+    /* Butiran kelas dalam bentuk resit. */
+    .class-details {
+      margin: 2rem 0 0;
+      padding: .35rem clamp(1rem, 3vw, 2rem);
+      border-bottom: 3px dashed #a19e8c;
+      background: var(--receipt);
+      color: var(--ink);
+      box-shadow: 0 6px 15px #0002;
+    }
 
     .class-details > div {
       display: grid;
-      grid-template-columns: 12rem 1fr;
-      gap: 1rem;
+      grid-template-columns: minmax(8rem, 11rem) minmax(0, 1fr);
       align-items: baseline;
-      padding-block: .85rem;
-      border-bottom: 1px solid #47608d;
+      gap: 1rem;
+      padding-block: .9rem;
     }
 
-    .class-details dt { color: var(--on-navy); }
-    .class-details dd { margin: 0; font-weight: 650; }
-    .promo-price { font-size: 1.6rem; }
+    .class-details > div + div { border-top: 1px dashed #bab9a9; }
+
+    .class-details dt {
+      color: #455044;
+      font: 500 .92rem/1.5 var(--mono);
+    }
+
+    .class-details dd {
+      margin: 0;
+      font-weight: 650;
+    }
+
+    .promo-price {
+      color: #285136;
+      font-size: 1.6rem;
+    }
 
     .registration-step { margin-top: 2.5rem; }
     .registration-step > p { margin-block: 1rem; }
@@ -212,18 +290,10 @@
       display: block;
       width: 100%;
       height: auto;
-      border-radius: .75rem;
+      border-radius: .65rem;
     }
 
     .payment-help p + p { margin-top: .8rem; }
-
-    .registration .button {
-      margin-top: 1rem;
-      background: var(--on-navy);
-      color: var(--ink);
-    }
-
-    .registration .button:hover { background: white; }
 
     .form-frame {
       display: block;
@@ -231,18 +301,18 @@
       height: 85vh;
       min-height: 520px;
       border: 0;
-      border-radius: .75rem;
+      border-radius: .7rem;
       background: white;
     }
 
     .form-link {
-      color: var(--on-navy);
+      color: var(--lime);
       text-underline-offset: .2em;
     }
 
     .note {
       margin-top: 1.5rem;
-      color: var(--on-navy);
+      color: var(--muted-light);
       font-size: .875rem;
     }
 
@@ -252,19 +322,13 @@
       }
 
       .topics { gap: 1.5rem; }
-
-      .chart {
-        width: min(100%, 30rem);
-        justify-self: center;
-      }
-
       .payment-qr { width: min(100%, 19rem); }
     }
 
     @media (max-width: 32rem) {
       .class-details > div {
         grid-template-columns: 1fr;
-        gap: .15rem;
+        gap: .2rem;
       }
 
       .button { width: 100%; }
@@ -278,7 +342,7 @@
       <div class="masthead">AI Discovery</div>
 
       <div class="hero-content">
-        <div>
+        <div class="hero-copy">
           <h1>Macam mana TradingView dan ChatGPT boleh bantu anda faham carta dan rancang trade, sama ada anda baru nak mula atau dah lama trade saham?</h1>
 
           <p class="intro">
@@ -303,68 +367,71 @@
           <a class="button" href="#daftar">Saya Nak Sertai Kelas AI Discovery</a>
         </div>
 
-        <figure class="chart">
-          <svg viewBox="0 0 350 230" role="img" aria-labelledby="chart-title">
-            <title id="chart-title">Ilustrasi carta candlestick saham dengan bar volum</title>
+        <figure class="machine">
+          <div class="screen">
+            <svg viewBox="0 0 350 230" role="img" aria-labelledby="chart-title">
+              <title id="chart-title">Ilustrasi carta candlestick saham dengan bar volum</title>
 
-            <defs>
-              <pattern id="chart-grid" width="35" height="30" patternUnits="userSpaceOnUse">
-                <path d="M0 30V0H35" fill="none" stroke="#dae3f5"/>
-              </pattern>
-            </defs>
+              <defs>
+                <pattern id="chart-grid" width="35" height="30" patternUnits="userSpaceOnUse">
+                  <path d="M0 30V0H35" fill="none" stroke="#304639"/>
+                </pattern>
+              </defs>
 
-            <rect width="350" height="230" fill="url(#chart-grid)"/>
+              <rect width="350" height="230" fill="url(#chart-grid)"/>
 
-            <!-- Candlestick menaik -->
-            <g fill="#284ab6">
-              <path
-                d="M37 113V149 M58 84V129 M121 81V126 M142 62V97
-                   M205 61V105 M226 42V77 M289 47V89 M331 49V77"
-                fill="none" stroke="#284ab6" stroke-width="2"
-              />
-              <rect x="32"  y="120" width="10" height="20" rx="1"/>
-              <rect x="53"  y="91"  width="10" height="29" rx="1"/>
-              <rect x="116" y="88"  width="10" height="29" rx="1"/>
-              <rect x="137" y="69"  width="10" height="19" rx="1"/>
-              <rect x="200" y="68"  width="10" height="28" rx="1"/>
-              <rect x="221" y="49"  width="10" height="19" rx="1"/>
-              <rect x="284" y="54"  width="10" height="26" rx="1"/>
-              <rect x="326" y="56"  width="10" height="12" rx="1"/>
-            </g>
+              <!-- Sumbu dan badan candlestick menaik -->
+              <g fill="#b5f991">
+                <path
+                  d="M37 113V149 M58 84V129 M121 81V126 M142 62V97
+                     M205 61V105 M226 42V77 M289 47V89 M331 49V77"
+                  fill="none" stroke="#b5f991" stroke-width="2"
+                />
+                <rect x="32"  y="120" width="10" height="20" rx="1"/>
+                <rect x="53"  y="91"  width="10" height="29" rx="1"/>
+                <rect x="116" y="88"  width="10" height="29" rx="1"/>
+                <rect x="137" y="69"  width="10" height="19" rx="1"/>
+                <rect x="200" y="68"  width="10" height="28" rx="1"/>
+                <rect x="221" y="49"  width="10" height="19" rx="1"/>
+                <rect x="284" y="54"  width="10" height="26" rx="1"/>
+                <rect x="326" y="56"  width="10" height="12" rx="1"/>
+              </g>
 
-            <!-- Candlestick menurun -->
-            <g fill="#8c9bb9">
-              <path
-                d="M16 103V149 M79 84V112 M100 96V126 M163 62V91
-                   M184 75V105 M247 42V70 M268 54V89 M310 47V77"
-                fill="none" stroke="#8c9bb9" stroke-width="2"
-              />
-              <rect x="11"  y="110" width="10" height="30" rx="1"/>
-              <rect x="74"  y="91"  width="10" height="12" rx="1"/>
-              <rect x="95"  y="103" width="10" height="14" rx="1"/>
-              <rect x="158" y="69"  width="10" height="13" rx="1"/>
-              <rect x="179" y="82"  width="10" height="14" rx="1"/>
-              <rect x="242" y="49"  width="10" height="12" rx="1"/>
-              <rect x="263" y="61"  width="10" height="19" rx="1"/>
-              <rect x="305" y="54"  width="10" height="14" rx="1"/>
-            </g>
+              <!-- Sumbu dan badan candlestick menurun -->
+              <g fill="#759984">
+                <path
+                  d="M16 103V149 M79 84V112 M100 96V126 M163 62V91
+                     M184 75V105 M247 42V70 M268 54V89 M310 47V77"
+                  fill="none" stroke="#759984" stroke-width="2"
+                />
+                <rect x="11"  y="110" width="10" height="30" rx="1"/>
+                <rect x="74"  y="91"  width="10" height="12" rx="1"/>
+                <rect x="95"  y="103" width="10" height="14" rx="1"/>
+                <rect x="158" y="69"  width="10" height="13" rx="1"/>
+                <rect x="179" y="82"  width="10" height="14" rx="1"/>
+                <rect x="242" y="49"  width="10" height="12" rx="1"/>
+                <rect x="263" y="61"  width="10" height="19" rx="1"/>
+                <rect x="305" y="54"  width="10" height="14" rx="1"/>
+              </g>
 
-            <!-- Bar volum -->
-            <g opacity=".38" stroke-width="10">
-              <path
-                d="M37 224V196 M58 224V188 M121 224V195 M142 224V189
-                   M205 224V191 M226 224V183 M289 224V186 M331 224V195"
-                stroke="#284ab6"
-              />
-              <path
-                d="M16 224V204 M79 224V205 M100 224V193 M163 224V206
-                   M184 224V203 M247 224V200 M268 224V193 M310 224V199"
-                stroke="#8c9bb9"
-              />
-            </g>
-          </svg>
+              <!-- Bar volum -->
+              <g opacity=".65" stroke-width="10">
+                <path
+                  d="M37 224V196 M58 224V188 M121 224V195 M142 224V189
+                     M205 224V191 M226 224V183 M289 224V186 M331 224V195"
+                  stroke="#b5f991"
+                />
+                <path
+                  d="M16 224V204 M79 224V205 M100 224V193 M163 224V206
+                     M184 224V203 M247 224V200 M268 224V193 M310 224V199"
+                  stroke="#759984"
+                />
+              </g>
+            </svg>
+          </div>
 
-          <figcaption>Ilustrasi carta candlestick dan volum</figcaption>
+          <div class="slot" aria-hidden="true"></div>
+          <figcaption class="machine-receipt">Ilustrasi carta candlestick dan volum</figcaption>
         </figure>
       </div>
     </div>
@@ -380,8 +447,8 @@
           <p>
             Kita mulakan dengan mengenali carta. Apa yang ditunjukkan oleh
             pergerakan harga? Kenapa ada paras tertentu yang mendapat perhatian
-            trader? Anda boleh ikut kelas walaupun istilah seperti
-            <em>support</em>, <em>resistance</em> dan <em>entry</em> masih baru bagi anda.
+            trader? Anda boleh ikut kelas walaupun istilah seperti <em>support</em>,
+            <em>resistance</em> dan <em>entry</em> masih baru bagi anda.
           </p>
         </article>
 
@@ -414,7 +481,7 @@
         <article class="topic">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M5 2v20 M12 3v16 M19 1v16"/>
-            <path d="M3 8h4v7H3z M10 6h4v5h-4z M17 5h4v7h-4z" fill="white"/>
+            <path d="M3 8h4v7H3z M10 6h4v5h-4z M17 5h4v7h-4z" fill="#f6f6ef"/>
           </svg>
           <h3>Baca carta dan buat analisis teknikal dalam TradingView</h3>
           <p>
@@ -431,8 +498,9 @@
           </svg>
           <h3>Bina trading plan pada carta yang sama</h3>
           <p>
-            Terokai cara merancang bila anda mahu masuk, di mana anda mahu keluar
-            dan berapa banyak risiko yang anda sanggup ambil sebelum membuat keputusan.
+            Terokai cara merancang bila anda mahu masuk, di mana anda mahu
+            keluar dan berapa banyak risiko yang anda sanggup ambil sebelum
+            membuat keputusan.
           </p>
         </article>
 
@@ -467,23 +535,27 @@
             <dt>Tarikh kelas</dt>
             <dd><time datetime="2026-12-18">Jumaat, 18 Disember 2026</time></dd>
           </div>
+
           <div>
             <dt>Waktu kelas</dt>
             <dd>
-            <time datetime="2026-12-18T21:00:00+08:00">9.00 malam</time>
-            hingga
-            <time datetime="2026-12-18T23:00:00+08:00">11.00 malam</time>
-            (waktu Malaysia)
+              <time datetime="2026-12-18T21:00:00+08:00">9.00 malam</time>
+              hingga
+              <time datetime="2026-12-18T23:00:00+08:00">11.00 malam</time>
+              (waktu Malaysia)
             </dd>
           </div>
+
           <div>
             <dt>Format kelas</dt>
             <dd>Dalam talian secara langsung (live class)</dd>
           </div>
+
           <div>
             <dt>Harga asal</dt>
             <dd><s>RM100</s></dd>
           </div>
+
           <div>
             <dt>Harga promosi</dt>
             <dd><strong class="promo-price">RM79</strong> · Jimat 21%</dd>
