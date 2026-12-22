@@ -313,6 +313,11 @@
     #borang input[type=file] { background:#fffef8;cursor:pointer;font-size:.87rem;border:1px dashed #728e71}
     #borang input::file-selector-button { font:600 .87rem system-ui;background:var(--dark);color:var(--lime);padding:.65rem;border:none;border-radius:.35rem;margin-right:.6rem;cursor:pointer}
     #borang #files { overflow-wrap:anywhere;font-size:.85rem;white-space:pre-line}
+    #receipt-check { margin:1rem 0; padding-top:1rem; border-top:1px dashed var(--line) }
+    #receipt-check #files {margin-top:.5rem}
+    #thumbnails {display:flex;flex-wrap:wrap;gap:.5rem}
+    #thumbnails img {width:100%;max-height:15rem;object-fit:contain;margin-top:.5rem}
+    #borang #clear-files {font-size:.9rem;width:auto;padding:.5rem .8rem;margin-top:.6rem}
     #borang #files.error { color:#9a301f}
     #borang dd { white-space:pre-line}
     @media (max-width: 42rem) {
@@ -720,7 +725,7 @@
           <form id="registration" autocomplete="off" action="https://docs.google.com/forms/d/e/1FAIpQLSed39uQSRzqdHHt05XTfhMLoA9Y-vzqnO97dwSPwa2buL8_uA/viewform" method="get" target="_blank" rel="noopener noreferrer">
           <input type="hidden" name="usp" value="pp_url">
           <h4 style="margin:0;font-size:1.2rem">Maklumat peserta</h4>
-          <small style="margin: .35rem 0 1rem">Semua medan wajib diisi.</small>
+          <small style="margin: .35rem 0 1rem">Emel, nama dan nombor telefon wajib diisi.</small>
           <div class="fields">
           <label class="wide">Alamat emel
           <input id="email" name="emailAddress" type="email" placeholder="nama@contoh.com" required></label>
@@ -735,22 +740,57 @@
             <figcaption><a id="save-qr" download="DuitNow-Aura-Intelligence.jpg">Muat turun QR</a></figcaption>
           </figure>
           <div>
-            <p class="qr-warning"><strong>QR sebenar · Aura Intelligence</strong><br>Jangan buat bayaran semasa mencuba borang ini.</p>
-            <h4>Resit dan pengesahan</h4>
-            <p>Log masuk ke Google, semak maklumat, pilih <b>Add file</b> untuk melampirkan resit dan tekan <b>Submit</b>. Pendaftaran hanya diterima selepas Google mengesahkan penghantaran.</p>
+            <div id="receipt-check" hidden>
+              <label for="receipt">Semak fail dahulu (pilihan)</label>
+              <small id="receipt-help">Pratonton pada peranti ini sahaja. Fail tidak dihantar secara automatik. Pilih semula resit dalam Google Form.</small>
+              <input id="receipt" type="file" multiple accept="image/jpeg,image/png,application/pdf" aria-describedby="receipt-help files">
+              <div id="files" role="status"></div>
+              <div id="thumbnails"></div>
+              <button type="button" class="secondary" id="clear-files" hidden>Kosongkan pilihan</button>
+            </div>
           </div></div>
-          <small>Maklumat di atas akan dimasukkan dalam pautan Google Form dan mungkin tersimpan dalam sejarah pelayar. Jangan kongsi pautan tersebut.</small>
-          <button type="submit">Teruskan ke Google Form</button>
-          <small>Borang dibuka dalam tetingkap atau tab baharu. Untuk mengisi sendiri tanpa praisi, <a href="https://forms.gle/JGmgipA7qLHtYgRB9" rel="noopener noreferrer" target="_blank" style="color:inherit">buka borang kosong</a>.</small>
+          <button type="submit">Lampirkan resit di Google Form</button>
+          <small>Log masuk ke Google, muat naik resit dan tekan Submit untuk mendaftar. Untuk mengisi sendiri tanpa praisi, <a href="https://forms.gle/JGmgipA7qLHtYgRB9" rel="noopener noreferrer" target="_blank" style="color:inherit">buka borang kosong</a>.</small>
           </form>
           </section>
         </div>
         <script>
           document.getElementById('save-qr').href=document.getElementById('duitnow-qr').src;
+          (() => {
+            const picker = document.getElementById('receipt');
+            const clear = document.getElementById('clear-files');
+            const list = document.getElementById('files');
+            const thumbs = document.getElementById('thumbnails');
+            let urls = [];
+            function update(){
+              urls.forEach(url=>URL.revokeObjectURL(url));
+              urls=[];
+              thumbs.replaceChildren();
+              const files = Array.from(picker.files);
+              clear.hidden = !files.length;
+              const error = files.length>5 ? 'Pilih maksimum 5 fail.' :
+                files.some(f=>!f.size || f.size>100*1024*1024) ? 'Fail kosong atau melebihi 100 MB.' : '';
+              list.classList.toggle('error',!!error);
+              list.textContent = error || files.map(f=>f.name+' · '+Math.ceil(f.size/1024)+' KB').join('\n');
+              if(error) return;
+              for(const file of files){
+                if(!['image/png','image/jpeg'].includes(file.type) || file.size>10*1024*1024) continue;
+                const image=document.createElement('img');
+                image.alt='Pratonton '+file.name;
+                image.src=URL.createObjectURL(file);
+                urls.push(image.src);
+                thumbs.append(image);
+              }
+            }
+            picker.onchange=update;
+            clear.onclick=()=>{picker.value='';update()};
+            document.getElementById('receipt-check').hidden=false;
+          })();
           document.getElementById('registration').addEventListener('submit',function(e){
             if(window.innerWidth<760) return;
             const url=new URL(this.action);
-            url.search=new URLSearchParams(new FormData(this));
+            const data = new FormData(this);
+            url.search=new URLSearchParams(['usp','emailAddress','entry.1923640849','entry.592514517'].map(key=>[key,data.get(key)]));
             window.open(url.href,'_blank','popup,noopener,noreferrer,width=700,height=800');
             e.preventDefault();
           });
